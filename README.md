@@ -1,4 +1,4 @@
-# 🎧 Jamming — app de música neón con la API de Jamendo
+# 🎧 Jamming — app de música con la API de Jamendo
 
 App estilo Spotify hecha con Expo (React Native) que reproduce música libre
 (Creative Commons) desde la [API de Jamendo](https://developer.jamendo.com/v3.0).

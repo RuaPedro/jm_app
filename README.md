@@ -1,71 +1,78 @@
-# 🎧 Jamming — a neon music app powered by the Jamendo API
+# 🎧 Jamming — app de música neón con la API de Jamendo
 
-A Spotify-inspired Expo (React Native) app that streams free, Creative-Commons
-music from the [Jamendo API](https://developer.jamendo.com/v3.0). Neon-blue +
-black theme, component-driven architecture, global audio player.
+App estilo Spotify hecha con Expo (React Native) que reproduce música libre
+(Creative Commons) desde la [API de Jamendo](https://developer.jamendo.com/v3.0).
+Tema neón azul + negro, arquitectura por componentes y reproductor de audio global.
 
-## ✨ Features
+## ✨ Funciones
 
-- **Home** — trending tracks, fresh releases, browse-by-genre, popular albums
-- **Search** — live debounced track search + genre quick-filters
-- **Library** — featured playlists, artists, and new albums
-- **Collection** — album / artist / playlist track lists with "Play all"
-- **Player** — full-screen now-playing with seek bar + a floating mini player
-- Global audio playback via `expo-audio` (background + silent-mode capable)
+- **Inicio** — canciones en tendencia, novedades, explorar por género y álbumes populares
+- **Buscar** — búsqueda de canciones en vivo (con _debounce_) + filtros rápidos por género
+- **Biblioteca** — playlists destacadas, artistas y álbumes nuevos
+- **Colección** — listas de canciones por álbum / artista / playlist con "Reproducir todo"
+- **Reproductor** — pantalla completa de "reproduciendo ahora" con barra de progreso + mini reproductor flotante
+- Reproducción de audio global con `expo-audio` (funciona en segundo plano y en modo silencio)
 
-## 🔑 Setup — get a free Jamendo Client ID (required)
+## 🔑 Configuración — Client ID de Jamendo (requerido)
 
-The app talks to Jamendo read endpoints, which need a `client_id` (no user
-login / OAuth needed for fetching music). Jamendo's old public *test* id is now
-suspended, so grab your own — it's free and takes ~2 minutes:
+La app usa los endpoints de lectura de Jamendo, que solo necesitan un `client_id`
+(no hace falta login ni OAuth para obtener música). **Ya viene configurado un
+Client ID** en el proyecto, así que funciona de inmediato.
 
-1. Sign up at <https://devportal.jamendo.com>
-2. Create an application and copy its **Client ID**
-3. `cp .env.example .env` and paste the id into `EXPO_PUBLIC_JAMENDO_CLIENT_ID`
+Si quieres usar el tuyo (es gratis y toma ~2 minutos):
 
-(Or edit the fallback in [src/api/config.js](src/api/config.js).)
+1. Regístrate en <https://devportal.jamendo.com>
+2. Crea una aplicación y copia su **Client ID**
+3. `cp .env.example .env` y pega el id en `EXPO_PUBLIC_JAMENDO_CLIENT_ID`
 
-## 🚀 Run
+(O edita el valor por defecto en [src/api/config.js](src/api/config.js).)
+
+> ℹ️ El `client_id` queda incluido en el bundle de la app (es normal en una API
+> de solo lectura). Puedes regenerarlo desde el panel de Jamendo cuando quieras.
+
+## 🚀 Ejecutar
 
 ```bash
 npm install
-npx expo start        # then press i / a, or scan the QR with Expo Go
+npx expo start        # luego presiona i / a, o escanea el QR con Expo Go
 ```
 
-## 🗂 Architecture
+## 🗂 Arquitectura
 
 ```
 src/
-  api/         Jamendo client (config.js, jamendo.js) — one request() + helpers
-  theme/       DRY design tokens: colors, spacing, typography, glow()
-  hooks/       useJamendo() generic fetch hook (loading/error/refetch)
-  player/      PlayerContext — one global expo-audio player + queue
-  components/  Reusable UI: Artwork, TrackCard, TrackRow, MiniPlayer, Carousel…
-  screens/     Home, Search, Library, Collection, Player
-  navigation/  RootNavigator (bottom tabs + modal player + collection stack)
-  utils/       formatting helpers
+  api/         Cliente de Jamendo (config.js, jamendo.js) — un request() + helpers
+  theme/       Tokens de diseño DRY: colores, espaciado, tipografía, glow()
+  hooks/       useJamendo() hook genérico de fetch (carga/error/refetch)
+  player/      PlayerContext — un reproductor expo-audio global + cola
+  components/  UI reutilizable: Artwork, TrackCard, TrackRow, MiniPlayer, Carousel…
+  screens/     Inicio, Buscar, Biblioteca, Colección, Reproductor
+  navigation/  RootNavigator (tabs inferiores + reproductor modal + stack de colección)
+  utils/       funciones de formato
 ```
 
-### DRY styling
-All colors, spacing, radii, typography and the neon `glow()` shadow live in
-`src/theme`. Components import tokens instead of hard-coding values, so
-re-skinning the app is a one-file change (`src/theme/colors.js`).
+### Estilos DRY
+Todos los colores, espaciados, radios, tipografía y la sombra neón `glow()` viven
+en `src/theme`. Los componentes importan estos tokens en lugar de escribir valores
+fijos, así que cambiar el aspecto de la app es modificar un solo archivo
+(`src/theme/colors.js`).
 
-## 🖼 App logo & icons — what to provide
+## 🖼 Logo e íconos
 
-Drop these PNGs into `assets/` (replace the placeholders):
+El logo ya está integrado. La imagen maestra es `assets/image.png` (1024×1024,
+con transparencia), y a partir de ella se generaron todos los tamaños:
 
-| File | Size | Purpose |
-|------|------|---------|
-| `icon.png` | **1024×1024** | App store / launcher icon (no transparency, square) |
-| `adaptive-icon.png` | **1024×1024** | Android adaptive icon foreground (keep art in centered ~66% safe zone, transparent bg) |
-| `splash-icon.png` | **~1284×2778** or a centered logo on transparent | Splash screen image |
-| `favicon.png` | **48×48** | Web tab icon |
-| `logo.png` | **512×512** (transparent PNG) | In-app header logo |
+| Archivo | Tamaño | Dónde se usa |
+|---------|--------|--------------|
+| `logo.png` | 1024×1024 | Logo en el encabezado (pantalla de Inicio) |
+| `icon.png` | 1024×1024 | Ícono de la app / launcher |
+| `adaptive-icon.png` | 1024×1024 | Ícono adaptativo de Android |
+| `splash-icon.png` | 1284×1284 | Pantalla de carga (splash) |
+| `favicon.png` | 48×48 | Ícono de la pestaña en web |
 
-To use an in-app logo, save `assets/logo.png` then uncomment the `LOGO_SOURCE`
-line in [src/components/Logo.js](src/components/Logo.js). Until then a neon
-vector wordmark ("JAMMING") is shown automatically.
+El logo del encabezado se activa con la línea `LOGO_SOURCE` en
+[src/components/Logo.js](src/components/Logo.js). Para reemplazar el logo, sustituye
+`assets/image.png` y vuelve a generar los tamaños (o reemplaza cada archivo a mano).
 
-Recommended: transparent-background PNGs, neon-blue (#00E5FF) artwork on a dark
-canvas to match the theme. SVG works too if you add `react-native-svg`.
+Recomendado: PNG con fondo transparente, arte en azul neón (#00E5FF) sobre un lienzo
+oscuro para mantener el tema. También puedes usar SVG si agregas `react-native-svg`.
